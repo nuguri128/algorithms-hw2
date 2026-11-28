@@ -89,6 +89,41 @@ class URLShortenerTests(unittest.TestCase):
         with self.assertRaises(KeyError):
             self.shortener.expand("missing")
 
+    def test_whitespace_trimmed_url_reuses_existing_code(self):
+        code = self.shortener.shorten("http://example.com")
+
+        self.assertEqual(self.shortener.shorten("  http://example.com  "), code)
+        self.assertEqual(self.shortener.shorten("\thttp://example.com\n"), code)
+
+    def test_rejects_tab_and_newline_inside_url(self):
+        for url in ("http://example.com/a\tb", "http://example.com/a\nb"):
+            with self.subTest(url=repr(url)):
+                with self.assertRaises(ValueError):
+                    self.shortener.shorten(url)
+
+    def test_rejects_other_schemes_and_missing_hostname(self):
+        for url in ("javascript:alert(1)", "mailto:a@example.com", "http:///path"):
+            with self.subTest(url=url):
+                with self.assertRaises(ValueError):
+                    self.shortener.shorten(url)
+
+    def test_uses_custom_hash_table_not_dict_or_set(self):
+        from src.hash_table import HashTable
+
+        fields = list(vars(self.shortener).values())
+        for value in fields:
+            self.assertNotIsInstance(value, (dict, set))
+        self.assertTrue(any(isinstance(v, HashTable) for v in fields))
+
+    def test_code_after_reserved_skip_continues_sequence(self):
+        with patch(
+            "src.shortener.encode",
+            side_effect=("table", "1", "2"),
+        ):
+            first = self.shortener.shorten("http://a.example")
+            second = self.shortener.shorten("http://b.example")
+
+        self.assertEqual((first, second), ("1", "2"))
 
 if __name__ == "__main__":
     unittest.main()
