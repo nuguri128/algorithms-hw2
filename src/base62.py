@@ -1,36 +1,36 @@
-"""Base62 conversion using the alphabet 0-9, a-z, A-Z."""
+"""Convert non-negative integers to and from base62 strings."""
 
 ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 BASE = len(ALPHABET)
 
 
-def encode(number: int) -> str:
-    """Encode a non-negative integer as a base62 string."""
-    if not isinstance(number, int) or isinstance(number, bool):
-        raise TypeError("number must be an integer")
-    if number < 0:
-        raise ValueError("number must be non-negative")
-    if number == 0:
+def encode(n: int) -> str:
+    """Return n encoded with the alphabet 0-9, a-z, A-Z."""
+    if not isinstance(n, int) or isinstance(n, bool):
+        raise TypeError("n must be an integer")
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    if n == 0:
         return "0"
 
-    encoded = []
-    while number:
-        number, remainder = divmod(number, BASE)
-        encoded.append(ALPHABET[remainder])
-    return "".join(reversed(encoded))
+    digits = []
+    while n:
+        n, remainder = divmod(n, BASE)
+        digits.append(ALPHABET[remainder])
+    return "".join(reversed(digits))
 
 
-def decode(code: str) -> int:
-    """Decode a base62 string into a non-negative integer."""
-    if not isinstance(code, str):
-        raise TypeError("code must be a string")
-    if not code:
-        raise ValueError("code must not be empty")
+def decode(s: str) -> int:
+    """Return the integer represented by a base62 string."""
+    if not isinstance(s, str):
+        raise TypeError("s must be a string")
+    if not s:
+        raise ValueError("s must not be empty")
 
     number = 0
-    for character in code:
+    for character in s:
         digit = ALPHABET.find(character)
-        if digit < 0:
+        if digit == -1:
             raise ValueError(f"invalid base62 character: {character!r}")
         number = number * BASE + digit
     return number
