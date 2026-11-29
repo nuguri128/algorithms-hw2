@@ -96,7 +96,7 @@ def _table_page(shortener, host):
         while node is not None:
             key = node.key
             code = node.value
-            short_link = f"http://{host}/{code}"
+            short_link = f"{host}/{code}"
             nodes.append(
                 '<article class="node">'
                 f"<p><strong>URL key:</strong> <code>{html.escape(key)}</code></p>"
@@ -155,8 +155,12 @@ def create_server(host="0.0.0.0", port=8000, shortener=None):
                 self._send_html(400, "Bad request", "<h1>Bad request</h1>")
                 return None
 
-        def _host_for_links(self):
-            return self.headers.get("Host") or self.server.server_address[0]
+        def _base_url_for_links(self):
+            forwarded_host = self.headers.get("X-Forwarded-Host", "").split(",", 1)[0].strip()
+            forwarded_proto = self.headers.get("X-Forwarded-Proto", "").split(",", 1)[0].strip()
+            host = forwarded_host or self.headers.get("Host") or self.server.server_address[0]
+            scheme = forwarded_proto or "http"
+            return f"{scheme}://{host}"
 
         def do_GET(self):
             path = self._request_path()
@@ -169,7 +173,7 @@ def create_server(host="0.0.0.0", port=8000, shortener=None):
                 self._send_html(
                     200,
                     "Hash table",
-                    _table_page(app, self._host_for_links()),
+                    _table_page(app, self._base_url_for_links()),
                 )
                 return
             if path.startswith("/") and path.count("/") == 1 and len(path) > 1:
@@ -247,7 +251,7 @@ def create_server(host="0.0.0.0", port=8000, shortener=None):
                 )
                 return
 
-            short_link = f"http://{self._host_for_links()}/{code}"
+            short_link = f"{self._base_url_for_links()}/{code}"
             escaped_link = html.escape(short_link, quote=True)
             escaped_display = html.escape(short_link)
             self._send_html(

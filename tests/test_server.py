@@ -64,6 +64,25 @@ class URLServerTests(unittest.TestCase):
         self.assertIn(b"&lt;script&gt;", body)
         self.assertNotIn(b"<script>", body)
 
+    def test_short_link_uses_forwarded_host_and_proto_headers(self):
+        status, _, body = self.request(
+            "POST",
+            "/shorten",
+            body=urlencode({"url": "https://example.com"}),
+            headers={
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-Forwarded-Host": "my-codespace.app.github.dev",
+                "X-Forwarded-Proto": "https",
+            },
+        )
+
+        self.assertEqual(status, 200)
+        self.assertIn(
+            b'href="https://my-codespace.app.github.dev/0"',
+            body,
+        )
+        self.assertNotIn(b"http://127.0.0.1:", body)
+
     def test_table_shows_chained_nodes_links_and_horner_steps(self):
         urls_by_bucket = {}
         colliding_urls = None
