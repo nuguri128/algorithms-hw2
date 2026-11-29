@@ -134,6 +134,32 @@ class HashTableTests(unittest.TestCase):
         for index in range(9):
             self.assertEqual(table[f"k{index}"], index)
 
+    def test_custom_max_load_controls_resize_threshold(self):
+        table = HashTable(5, max_load=0.5)
+        for index in range(2):
+            table[f"key-{index}"] = index
+
+        self.assertEqual(len(table._buckets), 5)
+        table["key-2"] = 2
+        self.assertEqual(len(table._buckets), 11)
+        for index in range(3):
+            self.assertEqual(table[f"key-{index}"], index)
+
+    def test_none_max_load_disables_resize(self):
+        table = HashTable(3, max_load=None)
+        for index in range(12):
+            table[f"key-{index}"] = index
+
+        self.assertEqual(len(table._buckets), 3)
+        for index in range(12):
+            self.assertEqual(table[f"key-{index}"], index)
+
+    def test_invalid_max_loads_raise_value_error(self):
+        for max_load in (0, -1, 0.0, float("inf"), float("nan"), True, "1"):
+            with self.subTest(max_load=max_load):
+                with self.assertRaises(ValueError):
+                    HashTable(max_load=max_load)
+
     def test_get_existing_key_and_none_value(self):
         table = HashTable()
         table["a"] = 1

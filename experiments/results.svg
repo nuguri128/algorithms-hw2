@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+<style>text{font-family:Arial,sans-serif;fill:#222}.axis{stroke:#444;stroke-width:1}.grid{stroke:#ddd;stroke-width:1}.measured{stroke:#1769aa;fill:none;stroke-width:2.5}.theory{stroke:#d1495b;fill:none;stroke-width:2.5;stroke-dasharray:7 5}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="480" y="32" text-anchor="middle" font-size="21">Separate-chaining probe counts (4093 buckets)</text>
+<text x="280.0" y="66" text-anchor="middle" font-size="17">Successful searches</text>
+<line class="grid" x1="85" y1="435.0" x2="475" y2="435.0"/>
+<text x="73" y="439.0" text-anchor="end" font-size="12">0</text>
+<line class="grid" x1="85" y1="365.0" x2="475" y2="365.0"/>
+<text x="73" y="369.0" text-anchor="end" font-size="12">1</text>
+<line class="grid" x1="85" y1="295.0" x2="475" y2="295.0"/>
+<text x="73" y="299.0" text-anchor="end" font-size="12">2</text>
+<line class="grid" x1="85" y1="225.0" x2="475" y2="225.0"/>
+<text x="73" y="229.0" text-anchor="end" font-size="12">3</text>
+<line class="grid" x1="85" y1="155.0" x2="475" y2="155.0"/>
+<text x="73" y="159.0" text-anchor="end" font-size="12">4</text>
+<line class="grid" x1="85" y1="85.0" x2="475" y2="85.0"/>
+<text x="73" y="89.0" text-anchor="end" font-size="12">5</text>
+<line class="axis" x1="85" y1="85" x2="85" y2="435"/>
+<line class="axis" x1="85" y1="435" x2="475" y2="435"/>
+<text x="85.0" y="455" text-anchor="middle" font-size="12">0</text>
+<text x="182.5" y="455" text-anchor="middle" font-size="12">1</text>
+<text x="280.0" y="455" text-anchor="middle" font-size="12">2</text>
+<text x="377.5" y="455" text-anchor="middle" font-size="12">3</text>
+<text x="475.0" y="455" text-anchor="middle" font-size="12">4</text>
+<text x="280.0" y="481" text-anchor="middle" font-size="13">Load factor (items / buckets)</text>
+<text transform="translate(30 260.0) rotate(-90)" text-anchor="middle" font-size="13">Average nodes compared</text>
+<polyline class="measured" points="109.37,355.08 133.74,346.97 158.13,339.76 182.50,329.12 206.87,321.56 231.26,311.86 255.63,303.65 280.00,296.17 304.37,286.12 328.74,276.34 353.13,268.26 377.50,261.10 401.87,251.69 426.26,241.95 450.63,233.15 475.00,224.38"/>
+<polyline class="theory" points="109.37,356.25 133.74,347.50 158.13,338.75 182.50,330.00 206.87,321.25 231.26,312.50 255.63,303.75 280.00,295.00 304.37,286.25 328.74,277.50 353.13,268.75 377.50,260.00 401.87,251.25 426.26,242.50 450.63,233.75 475.00,225.00"/>
+<text x="720.0" y="66" text-anchor="middle" font-size="17">Unsuccessful searches</text>
+<line class="grid" x1="525" y1="435.0" x2="915" y2="435.0"/>
+<text x="513" y="439.0" text-anchor="end" font-size="12">0</text>
+<line class="grid" x1="525" y1="365.0" x2="915" y2="365.0"/>
+<text x="513" y="369.0" text-anchor="end" font-size="12">1</text>
+<line class="grid" x1="525" y1="295.0" x2="915" y2="295.0"/>
+<text x="513" y="299.0" text-anchor="end" font-size="12">2</text>
+<line class="grid" x1="525" y1="225.0" x2="915" y2="225.0"/>
+<text x="513" y="229.0" text-anchor="end" font-size="12">3</text>
+<line class="grid" x1="525" y1="155.0" x2="915" y2="155.0"/>
+<text x="513" y="159.0" text-anchor="end" font-size="12">4</text>
+<line class="grid" x1="525" y1="85.0" x2="915" y2="85.0"/>
+<text x="513" y="89.0" text-anchor="end" font-size="12">5</text>
+<line class="axis" x1="525" y1="85" x2="525" y2="435"/>
+<line class="axis" x1="525" y1="435" x2="915" y2="435"/>
+<text x="525.0" y="455" text-anchor="middle" font-size="12">0</text>
+<text x="622.5" y="455" text-anchor="middle" font-size="12">1</text>
+<text x="720.0" y="455" text-anchor="middle" font-size="12">2</text>
+<text x="817.5" y="455" text-anchor="middle" font-size="12">3</text>
+<text x="915.0" y="455" text-anchor="middle" font-size="12">4</text>
+<text x="720.0" y="481" text-anchor="middle" font-size="13">Load factor (items / buckets)</text>
+<text transform="translate(470 260.0) rotate(-90)" text-anchor="middle" font-size="13">Average nodes compared</text>
+<polyline class="measured" points="549.37,417.44 573.74,400.33 598.13,382.82 622.50,364.73 646.87,346.72 671.26,330.84 695.63,312.67 720.00,296.52 744.37,278.02 768.74,258.44 793.13,243.38 817.50,224.74 841.87,207.93 866.26,192.28 890.63,170.44 915.00,156.58"/>
+<polyline class="theory" points="549.37,417.50 573.74,400.01 598.13,382.50 622.50,365.00 646.87,347.50 671.26,329.99 695.63,312.50 720.00,295.00 744.37,277.50 768.74,260.01 793.13,242.50 817.50,225.00 841.87,207.50 866.26,189.99 890.63,172.50 915.00,155.00"/>
+<line x1="333" y1="477" x2="365" y2="477" class="measured"/>
+<text x="372" y="481" font-size="13">Measured</text>
+<line x1="485" y1="477" x2="517" y2="477" class="theory"/>
+<text x="524" y="481" font-size="13">Theory</text>
+</svg>

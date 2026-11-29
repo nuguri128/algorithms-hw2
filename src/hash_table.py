@@ -1,5 +1,7 @@
 """A string-keyed hash table using Horner hashing and separate chaining."""
 
+import math
+
 
 class _Node:
     __slots__ = ("key", "value", "next")
@@ -31,15 +33,23 @@ def _next_prime(number):
 class HashTable:
     """Store arbitrary values under string keys with separate chaining."""
 
-    def __init__(self, capacity=97):
+    def __init__(self, capacity=97, max_load=1):
         if (
             not isinstance(capacity, int)
             or isinstance(capacity, bool)
             or capacity <= 0
         ):
             raise ValueError("capacity must be a positive integer")
+        if max_load is not None and (
+            not isinstance(max_load, (int, float))
+            or isinstance(max_load, bool)
+            or (isinstance(max_load, float) and not math.isfinite(max_load))
+            or max_load <= 0
+        ):
+            raise ValueError("max_load must be a positive finite number or None")
         self._buckets = [None] * capacity
         self._size = 0
+        self._max_load = max_load
 
     @staticmethod
     def _validate_key(key):
@@ -80,7 +90,10 @@ class HashTable:
 
         self._buckets[index] = _Node(key, value, self._buckets[index])
         self._size += 1
-        if self._size > len(self._buckets):
+        if (
+            self._max_load is not None
+            and self._size / len(self._buckets) > self._max_load
+        ):
             self._resize()
 
     def __delitem__(self, key):
