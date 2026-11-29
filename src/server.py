@@ -11,6 +11,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
+from src.linear_probing import LinearProbingHashTable
 from src.shortener import URLShortener
 
 
@@ -37,7 +38,10 @@ def _page(title, content):
         "gap:.5rem;overflow-x:auto}.node{border:1px solid #777;padding:.75rem;"
         "min-width:16rem;overflow-wrap:anywhere;border-radius:.4rem}"
         ".arrow{font-size:1.5rem;align-self:center}.node details{margin-top:.7rem}"
-        "code{overflow-wrap:anywhere}"
+        "code{overflow-wrap:anywhere}.linear-grid{display:grid;"
+        "grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.5rem}"
+        ".linear-cell{border:1px solid #bbb;padding:.5rem;min-height:4rem;"
+        "overflow-wrap:anywhere}.linear-cell summary{cursor:pointer}"
         "</style>\n"
         "</head>\n"
         "<body>\n"
@@ -128,6 +132,46 @@ def _table_page(shortener, host):
     )
 
 
+def _linear_table_page(linear_table):
+    capacity = len(linear_table._slots)
+    cells = []
+    for bucket_index, entry in enumerate(linear_table._slots):
+        if entry is None:
+            cell_content = "<p>Empty</p>"
+        else:
+            value = 0
+            steps = ["<li>Start with <code>h = 0</code>.</li>"]
+            for character in entry.key:
+                code_point = ord(character)
+                next_value = (31 * value + code_point) % capacity
+                steps.append(
+                    "<li><code>h = (31 × "
+                    f"{value} + ord({html.escape(character)!r}) = {code_point}) "
+                    f"% {capacity} = {next_value}</code></li>"
+                )
+                value = next_value
+            key = html.escape(entry.key)
+            cell_content = (
+                "<details><summary><code>"
+                f"{key}</code></summary>"
+                f"<ol>{''.join(steps)}</ol>"
+                f"<p>Original bucket (Horner hash): <code>{value}</code></p>"
+                f"<p>Stored in bucket: <code>{bucket_index}</code></p>"
+                "</details>"
+            )
+        cells.append(
+            f'<div class="linear-cell"><strong>Bucket {bucket_index}</strong>'
+            f"{cell_content}</div>"
+        )
+
+    return (
+        "<h2>Linear probing table</h2>"
+        f"<p>{len(linear_table)} URL(s) in {capacity} bucket(s). "
+        "Select a URL key to view its Horner calculation and probe destination.</p>"
+        f'<div class="linear-grid">{"".join(cells)}</div>'
+    )
+
+
 class _URLShortenerHTTPServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
@@ -136,6 +180,7 @@ class _URLShortenerHTTPServer(ThreadingHTTPServer):
 def create_server(host="0.0.0.0", port=8000, shortener=None):
     """Create an HTTP server, optionally using a supplied shortener instance."""
     app = shortener if shortener is not None else URLShortener()
+    linear_table = LinearProbingHashTable()
 
     class RequestHandler(BaseHTTPRequestHandler):
         server_version = "URLShortener/1.0"
@@ -173,7 +218,8 @@ def create_server(host="0.0.0.0", port=8000, shortener=None):
                 self._send_html(
                     200,
                     "Hash table",
-                    _table_page(app, self._base_url_for_links()),
+                    _table_page(app, self._base_url_for_links())
+                    + _linear_table_page(linear_table),
                 )
                 return
             if path.startswith("/") and path.count("/") == 1 and len(path) > 1:
@@ -251,6 +297,7 @@ def create_server(host="0.0.0.0", port=8000, shortener=None):
                 )
                 return
 
+            linear_table[app.expand(code)] = code
             short_link = f"{self._base_url_for_links()}/{code}"
             escaped_link = html.escape(short_link, quote=True)
             escaped_display = html.escape(short_link)
