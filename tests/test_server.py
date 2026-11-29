@@ -142,6 +142,39 @@ class URLServerTests(unittest.TestCase):
         self.assertIn(b"x=1&amp;y=2", body)
         self.assertNotIn(b"<script>", body)
 
+    def test_table_shows_linear_probing_keys_and_horner_destinations(self):
+        urls_by_bucket = {}
+        colliding_urls = None
+        for index in range(500):
+            url = f"https://example.com/linear-{index}"
+            bucket = HashTable._index_for(url, 97)
+            if bucket in urls_by_bucket:
+                colliding_urls = (urls_by_bucket[bucket], url)
+                break
+            urls_by_bucket[bucket] = url
+        self.assertIsNotNone(colliding_urls)
+        first_url, second_url = colliding_urls
+
+        self.post_url(first_url)
+        self.post_url(second_url)
+        status, _, body = self.request("GET", "/table")
+        rendered = body.decode("utf-8")
+        home_bucket = HashTable._index_for(first_url, 97)
+
+        self.assertEqual(status, 200)
+        self.assertIn("Linear probing table", rendered)
+        self.assertIn(f"<summary><code>{first_url}</code></summary>", rendered)
+        self.assertIn(f"<summary><code>{second_url}</code></summary>", rendered)
+        self.assertIn(
+            f"Original bucket (Horner hash): <code>{home_bucket}</code>",
+            rendered,
+        )
+        self.assertIn(
+            f"Stored in bucket: <code>{(home_bucket + 1) % 97}</code>",
+            rendered,
+        )
+        self.assertIn("Empty", rendered)
+
 
 if __name__ == "__main__":
     unittest.main()

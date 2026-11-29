@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700">
+<style>text{font-family:Arial,sans-serif;fill:#222}.axis{stroke:#444;stroke-width:1}.grid{stroke:#ddd;stroke-width:1}.chain-measured{stroke:#1769aa;fill:none;stroke-width:2.5}.chain-theory{stroke:#1769aa;fill:none;stroke-width:2.5;stroke-dasharray:7 5}.linear-measured{stroke:#df6c00;fill:none;stroke-width:2.5}.linear-theory{stroke:#df6c00;fill:none;stroke-width:2.5;stroke-dasharray:7 5}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="560" y="34" text-anchor="middle" font-size="21">Linear probing vs separate chaining (4093 buckets)</text>
+<text x="325.0" y="78" text-anchor="middle" font-size="17">Successful searches</text>
+<line class="grid" x1="110" y1="560.0" x2="540" y2="560.0"/>
+<text x="98" y="564.0" text-anchor="end" font-size="12">0.0</text>
+<line class="grid" x1="110" y1="470.0" x2="540" y2="470.0"/>
+<text x="98" y="474.0" text-anchor="end" font-size="12">1.4</text>
+<line class="grid" x1="110" y1="380.0" x2="540" y2="380.0"/>
+<text x="98" y="384.0" text-anchor="end" font-size="12">2.8</text>
+<line class="grid" x1="110" y1="290.0" x2="540" y2="290.0"/>
+<text x="98" y="294.0" text-anchor="end" font-size="12">4.2</text>
+<line class="grid" x1="110" y1="200.0" x2="540" y2="200.0"/>
+<text x="98" y="204.0" text-anchor="end" font-size="12">5.6</text>
+<line class="grid" x1="110" y1="110.0" x2="540" y2="110.0"/>
+<text x="98" y="114.0" text-anchor="end" font-size="12">7.0</text>
+<line class="axis" x1="110" y1="110" x2="110" y2="560"/>
+<line class="axis" x1="110" y1="560" x2="540" y2="560"/>
+<text x="110.0" y="580" text-anchor="middle" font-size="12">0.0</text>
+<text x="196.0" y="580" text-anchor="middle" font-size="12">0.2</text>
+<text x="282.0" y="580" text-anchor="middle" font-size="12">0.4</text>
+<text x="368.0" y="580" text-anchor="middle" font-size="12">0.6</text>
+<text x="454.0" y="580" text-anchor="middle" font-size="12">0.8</text>
+<text x="540.0" y="580" text-anchor="middle" font-size="12">1.0</text>
+<text x="325.0" y="606" text-anchor="middle" font-size="13">Load factor (items / buckets)</text>
+<text transform="translate(53 335.0) rotate(-90)" text-anchor="middle" font-size="13">Average probes</text>
+<polyline class="chain-measured" points="152.97,492.26 196.04,489.12 239.01,486.76 281.98,483.54 324.95,480.04 368.02,477.23 410.99,473.05 453.96,469.54 497.03,467.22"/>
+<polyline class="chain-theory" points="152.97,492.50 196.04,489.28 239.01,486.07 281.98,482.86 324.95,479.65 368.02,476.43 410.99,473.22 453.96,470.00 497.03,466.78"/>
+<polyline class="linear-measured" points="152.97,491.78 196.04,487.00 239.01,484.30 281.98,474.55 324.95,466.09 368.02,445.75 410.99,422.81 453.96,361.55 497.03,241.45"/>
+<polyline class="linear-theory" points="152.97,492.15 196.04,487.67 239.01,481.94 281.98,474.29 324.95,463.59 368.02,447.49 410.99,420.72 453.96,367.22 497.03,206.19"/>
+<text x="825.0" y="78" text-anchor="middle" font-size="17">Unsuccessful searches</text>
+<line class="grid" x1="610" y1="560.0" x2="1040" y2="560.0"/>
+<text x="598" y="564.0" text-anchor="end" font-size="12">0.0</text>
+<line class="grid" x1="610" y1="470.0" x2="1040" y2="470.0"/>
+<text x="598" y="474.0" text-anchor="end" font-size="12">11.2</text>
+<line class="grid" x1="610" y1="380.0" x2="1040" y2="380.0"/>
+<text x="598" y="384.0" text-anchor="end" font-size="12">22.4</text>
+<line class="grid" x1="610" y1="290.0" x2="1040" y2="290.0"/>
+<text x="598" y="294.0" text-anchor="end" font-size="12">33.6</text>
+<line class="grid" x1="610" y1="200.0" x2="1040" y2="200.0"/>
+<text x="598" y="204.0" text-anchor="end" font-size="12">44.8</text>
+<line class="grid" x1="610" y1="110.0" x2="1040" y2="110.0"/>
+<text x="598" y="114.0" text-anchor="end" font-size="12">56.0</text>
+<line class="axis" x1="610" y1="110" x2="610" y2="560"/>
+<line class="axis" x1="610" y1="560" x2="1040" y2="560"/>
+<text x="610.0" y="580" text-anchor="middle" font-size="12">0.0</text>
+<text x="696.0" y="580" text-anchor="middle" font-size="12">0.2</text>
+<text x="782.0" y="580" text-anchor="middle" font-size="12">0.4</text>
+<text x="868.0" y="580" text-anchor="middle" font-size="12">0.6</text>
+<text x="954.0" y="580" text-anchor="middle" font-size="12">0.8</text>
+<text x="1040.0" y="580" text-anchor="middle" font-size="12">1.0</text>
+<text x="825.0" y="606" text-anchor="middle" font-size="13">Load factor (items / buckets)</text>
+<text transform="translate(553 335.0) rotate(-90)" text-anchor="middle" font-size="13">Average probes</text>
+<polyline class="chain-measured" points="652.97,559.22 696.04,558.40 739.01,557.65 781.98,556.82 824.95,556.03 868.02,555.10 910.99,554.31 953.96,553.58 997.03,552.76"/>
+<polyline class="chain-theory" points="652.97,559.20 696.04,558.39 739.01,557.59 781.98,556.79 824.95,555.98 868.02,555.18 910.99,554.38 953.96,553.57 997.03,552.77"/>
+<polyline class="linear-measured" points="652.97,551.05 696.04,549.71 739.01,548.23 781.98,545.03 824.95,540.12 868.02,528.73 910.99,510.53 953.96,467.60 997.03,269.63"/>
+<polyline class="linear-theory" points="652.97,551.02 696.04,549.70 739.01,547.78 781.98,544.82 824.95,539.92 868.02,530.86 910.99,511.35 953.96,455.63 997.03,153.61"/>
+<line x1="70" y1="650" x2="105" y2="650" class="chain-measured"/>
+<text x="112" y="654" font-size="13">Chaining measured</text>
+<line x1="330" y1="650" x2="365" y2="650" class="chain-theory"/>
+<text x="372" y="654" font-size="13">Chaining theory</text>
+<line x1="590" y1="650" x2="625" y2="650" class="linear-measured"/>
+<text x="632" y="654" font-size="13">Linear probing measured</text>
+<line x1="850" y1="650" x2="885" y2="650" class="linear-theory"/>
+<text x="892" y="654" font-size="13">Linear probing theory</text>
+</svg>
